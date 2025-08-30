@@ -10,7 +10,7 @@ This repository includes a production-ready multi-stage Dockerfile, container me
 
 ## 👤 Author
 
-- Your Name
+- niskakova & azhagpar & dkenzheg
 
 ---
 
@@ -44,61 +44,37 @@ App will start on: `http://localhost:8080`
 
 ### Build image
 ```bash
-docker build -t ascii-art-web:0.1.0 .
+docker image build -f Dockerfile -t dockerimage . 
 ```
 
 ### Run container
 ```bash
-docker run -d \
-  --name ascii-art-web \
-  -p 8080:8080 \
-  --label org.opencontainers.image.title="ascii-art-web" \
-  --label org.opencontainers.image.version="0.1.0" \
-  ascii-art-web:0.1.0
+docker container run -p 8080:8080 --detach --name ascii-container dockerimage
+
+docker images
 ```
 
 Open: `http://localhost:8080`
 
-### Check health and logs
-```bash
-docker ps
-docker logs -f ascii-art-web
-```
+
 
 ### Stop and remove
 ```bash
-docker stop ascii-art-web && docker rm ascii-art-web
+docker stop ascii-container && docker rm ascii-container
+
+docker ps -a
 ```
 
-### Prune unused Docker objects (garbage collection)
-Be careful: these remove unreferenced objects.
+### See the file system
 ```bash
-# Dangling images
-docker image prune -f
+docker exec -it ascii-container /bin/bash
 
-# Unused images (not just dangling)
-docker image prune -a -f
+ls -l
 
-# Unused volumes
-docker volume prune -f
-
-# Unused networks
-docker network prune -f
-
-# Everything unused (containers, networks, images, build cache)
-docker system prune -a -f --volumes
+#To exit the container and return to your host system:
+exit
 ```
 
----
-
-## 🧱 Dockerfile Highlights
-
-- Multi-stage build (small runtime image)
-- Non-root user
-- OCI labels (metadata)
-- Healthcheck hitting `/`
-
----
 
 ## 🧩 Project structure
 
