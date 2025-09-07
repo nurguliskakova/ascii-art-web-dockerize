@@ -45,13 +45,15 @@ App will start on: `http://localhost:8080`
 ### Build image
 ```bash
 docker image build -f Dockerfile -t dockerimage . 
+
+docker images
 ```
 
 ### Run container
 ```bash
 docker container run -p 8080:8080 --detach --name ascii-container dockerimage
 
-docker images
+docker ps -a
 ```
 
 Open: `http://localhost:8080`
@@ -62,7 +64,6 @@ Open: `http://localhost:8080`
 ```bash
 docker stop ascii-container && docker rm ascii-container
 
-docker ps -a
 ```
 
 ### See the file system
@@ -95,6 +96,5 @@ ascii-art-web/
 │   ├── script.js
 │   └── styles.css
 ├── Dockerfile            // Multi-stage Docker build
-├── .dockerignore         // Docker context excludes
 └── README.md             // This file
 ```
